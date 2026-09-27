@@ -4,41 +4,47 @@ layout: home
 
 hero:
   name: "The Islamic Index"
-  text: "An organized hub of Islamic online resources."
-  #tagline: My great project tagline
-  #actions:
-  #  - theme: brand
-  #    text: Markdown Examples
-  #    link: /markdown-examples
-  #  - theme: alt
-  #    text: API Examples
-  #    link: /api-examples
+  tagline: "A diverse collection of Islamic resources, all in one place 💚"
 
 features:
-  - 
+  -
     title: Quran
-    details: Stream, download, or read the Holy Quran online.
+    details: Stream, download, read, and study the Holy Quran online with translations and tafsir.
     link: /topics/quran/
-
-  - 
-    title: Verified Sources
-    details: Placeholder notes for source type, scholar, language, and access level.
-    link: /topics/verified-sources/
-  - 
-    title: Learning Paths
-    details: Placeholder tracks for beginners, students, and researchers to follow.
-    link: /topics/learning-paths/
-  - 
-    title: Language Filters
-    details: Placeholder filters for Arabic, English, Urdu, and more.
-    link: /topics/language-filters/
-  - 
-    title: Community Picks
-    details: Placeholder submissions reviewed before they join the index.
-    link: /topics/community-picks/
-  - 
-    title: Open Tools
-    details: Placeholder tools for search, tags, and export.
-    link: /topics/open-tools/
+  -
+    title: Hadith
+    details: Access authentic hadith collections including Sahih Bukhari, Muslim, and more.
+    link: /topics/hadith/
+  -
+    title: Islamic Learning
+    details: Free courses, academies, and structured programs to deepen your Islamic knowledge.
+    link: /topics/islamic-learning/
+  -
+    title: Fatwa & Q&A
+    details: Get scholarly answers to your Islamic questions from trusted sources.
+    link: /topics/fatwa-qna/
+  -
+    title: Audio & Lectures
+    details: Listen to Quran recitations, Islamic lectures, and podcasts from renowned scholars.
+    link: /topics/audio-lectures/
+  -
+    title: Books Library 📚
+    details: Direct PDF downloads of essential Islamic books — Quran, Hadith, Fiqh, Aqeedah, Seerah, and more.
+    link: /topics/books-library/
+  -
+    title: Islamic Books
+    details: Read and download Islamic books, PDFs, and scholarly texts in multiple languages.
+    link: /topics/islamic-books/
+  -
+    title: Islamic History
+    details: Learn about the Prophet ﷺ, the Companions, and Islamic civilization.
+    link: /topics/islamic-history/
+  -
+    title: Prayer & Daily Tools
+    details: Prayer times, Qibla, Zakat calculator, Duas, and other daily Islamic utilities.
+    link: /topics/prayer-tools/
+  -
+    title: Islamic Lifestyle
+    details: Family, marriage, finance, health, and living as a Muslim in the modern world.
+    link: /topics/islamic-lifestyle/
 ---
-

@@ -109,4 +109,4 @@ Our focus remains on:
 With the help of the community, we hope this project continues to serve as a beneficial reference for years to come.
 
 
-If you have a suggestion, correction, or link to share, we encourage you to contribute via the Contribute page, GitHub, or by contacting us via email: [917afc4d52bbf+contribute@proton.me](mailto:917afc4d52bbf+contribute@proton.me?subject=I%20wanna%20contribute%20to%20the%20islamic%20index%body=Assalamu%20Alaikum)
+If you have a suggestion, correction, or link to share, we encourage you to contribute via the Contribute page, GitHub, or by contacting us via email: [917afc4d52bbf+contribute@proton.me](mailto:917afc4d52bbf+contribute@proton.me?subject=I%20want%20to%20contribute%20to%20The%20Islamic%20Index&body=Assalamu%20Alaikum)

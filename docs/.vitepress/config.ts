@@ -1,8 +1,4 @@
-import { createRequire } from 'module'
-import { defineConfig, type DefaultTheme } from 'vitepress'
-
-const require = createRequire(import.meta.url)
-const pkg = require('vitepress/package.json')
+import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'The Islamic Index',
@@ -10,11 +6,162 @@ export default defineConfig({
   base: '/The-Islamic-Index/',
 
   locales: {
-    root: { label: 'English', lang: 'en-US', dir: 'ltr' },
+    root: {
+      label: 'English',
+      lang: 'en-US',
+      themeConfig: {
+        nav: [
+          { text: 'About Us', link: '/about-us/', activeMatch: '/about-us/' },
+          { text: 'Contact Us', link: '/contact-us/', activeMatch: '/contact-us/' }
+        ],
+        sidebar: {
+          '/topics/quran/': [
+            {
+              text: 'Quran',
+              items: [
+                { text: 'All in One', link: '/topics/quran/#all-in-one' },
+                { text: 'Read and Listen', link: '/topics/quran/#read-and-listen' },
+                { text: 'Read - Text Focused', link: '/topics/quran/#read-text-focused' },
+                { text: 'Listen - Audio Focused', link: '/topics/quran/#listen-audio-focused' },
+                { text: 'Study', link: '/topics/quran/#study' },
+                { text: 'Notes', link: '/topics/quran/#notes' }
+              ]
+            }
+          ],
+          '/topics/hadith/': [
+            {
+              text: 'Hadith',
+              items: [
+                { text: 'All-in-One Collections', link: '/topics/hadith/#all-in-one-hadith-collections' },
+                { text: 'Major Collections', link: '/topics/hadith/#major-hadith-collections' },
+                { text: 'Specialized Resources', link: '/topics/hadith/#specialized-hadith-resources' },
+                { text: 'Study & Verification', link: '/topics/hadith/#hadith-study-verification' },
+                { text: 'Notes', link: '/topics/hadith/#notes' }
+              ]
+            }
+          ],
+          '/topics/islamic-learning/': [
+            {
+              text: 'Islamic Learning',
+              items: [
+                { text: 'Online Academies', link: '/topics/islamic-learning/#online-islamic-academies' },
+                { text: 'Free Resources', link: '/topics/islamic-learning/#free-learning-resources' },
+                { text: 'Arabic Language', link: '/topics/islamic-learning/#arabic-language-learning' },
+                { text: 'Youth & Children', link: '/topics/islamic-learning/#youth-children-s-education' },
+                { text: 'Specialized Study', link: '/topics/islamic-learning/#specialized-study-areas' },
+                { text: 'Notes', link: '/topics/islamic-learning/#notes' }
+              ]
+            }
+          ],
+          '/topics/fatwa-qna/': [
+            {
+              text: 'Fatwa & Q&A',
+              items: [
+                { text: 'Major Platforms', link: '/topics/fatwa-qna/#major-fatwa-platforms' },
+                { text: 'Specialized Q&A', link: '/topics/fatwa-qna/#specialized-q-a-platforms' },
+                { text: 'By Category', link: '/topics/fatwa-qna/#fatwa-by-category' },
+                { text: 'Multi-Madhab', link: '/topics/fatwa-qna/#multi-madhab-resources' },
+                { text: 'Notes', link: '/topics/fatwa-qna/#notes' }
+              ]
+            }
+          ],
+          '/topics/audio-lectures/': [
+            {
+              text: 'Audio & Lectures',
+              items: [
+                { text: 'Quran Recitations', link: '/topics/audio-lectures/#quran-recitations' },
+                { text: 'Lectures & Podcasts', link: '/topics/audio-lectures/#islamic-lectures-podcasts' },
+                { text: 'Popular Scholars', link: '/topics/audio-lectures/#popular-scholars-speakers' },
+                { text: 'Thematic Content', link: '/topics/audio-lectures/#thematic-audio-content' },
+                { text: 'Adhaan & Duas', link: '/topics/audio-lectures/#adhaan-duas' },
+                { text: 'Mobile Apps', link: '/topics/audio-lectures/#mobile-apps-for-audio' },
+                { text: 'Notes', link: '/topics/audio-lectures/#notes' }
+              ]
+            }
+          ],
+          '/topics/islamic-books/': [
+            {
+              text: 'Islamic Books',
+              items: [
+                { text: 'Comprehensive Libraries', link: '/topics/islamic-books/#comprehensive-islamic-libraries' },
+                { text: 'Quran & Tafsir', link: '/topics/islamic-books/#quran-tafsir-books' },
+                { text: 'Hadith Books', link: '/topics/islamic-books/#hadith-books' },
+                { text: 'Fiqh & Law', link: '/topics/islamic-books/#fiqh-islamic-law' },
+                { text: 'Seerah', link: '/topics/islamic-books/#seerah-prophet-s-biography' },
+                { text: 'For New Muslims', link: '/topics/islamic-books/#books-for-new-muslims' },
+                { text: 'Notes', link: '/topics/islamic-books/#notes' }
+              ]
+            }
+          ],
+          '/topics/islamic-history/': [
+            {
+              text: 'Islamic History',
+              items: [
+                { text: 'Seerah', link: '/topics/islamic-history/#seerah-life-of-prophet-muhammad-ﷺ' },
+                { text: 'The Companions', link: '/topics/islamic-history/#the-companions-sahaba' },
+                { text: 'Stories of Prophets', link: '/topics/islamic-history/#stories-of-the-prophets' },
+                { text: 'Civilization & Empire', link: '/topics/islamic-history/#islamic-civilization-empire' },
+                { text: 'Science & Scholars', link: '/topics/islamic-history/#islamic-science-scholars' },
+                { text: 'Notes', link: '/topics/islamic-history/#notes' }
+              ]
+            }
+          ],
+          '/topics/prayer-tools/': [
+            {
+              text: 'Prayer & Daily Tools',
+              items: [
+                { text: 'Prayer Times & Qibla', link: '/topics/prayer-tools/#prayer-times-qibla' },
+                { text: 'Adhaan', link: '/topics/prayer-tools/#adhaan-call-to-prayer' },
+                { text: 'Islamic Calendar', link: '/topics/prayer-tools/#islamic-calendar-hijri' },
+                { text: 'Zakat Calculator', link: '/topics/prayer-tools/#zakat-calculator' },
+                { text: 'Duas & Supplications', link: '/topics/prayer-tools/#duas-supplications' },
+                { text: 'Hajj & Umrah', link: '/topics/prayer-tools/#hajj-umrah-planning' },
+                { text: 'Notes', link: '/topics/prayer-tools/#notes' }
+              ]
+            }
+          ],
+          '/topics/islamic-lifestyle/': [
+            {
+              text: 'Islamic Lifestyle',
+              items: [
+                { text: 'Family & Marriage', link: '/topics/islamic-lifestyle/#family-marriage' },
+                { text: 'Parenting', link: '/topics/islamic-lifestyle/#parenting-children' },
+                { text: 'Islamic Finance', link: '/topics/islamic-lifestyle/#islamic-finance' },
+                { text: 'Women in Islam', link: '/topics/islamic-lifestyle/#women-in-islam' },
+                { text: 'Youth & Self-Development', link: '/topics/islamic-lifestyle/#youth-self-development' },
+                { text: 'Health & Wellness', link: '/topics/islamic-lifestyle/#health-wellness' },
+                { text: 'New Muslims', link: '/topics/islamic-lifestyle/#new-muslims' },
+                { text: 'Notes', link: '/topics/islamic-lifestyle/#notes' }
+              ]
+            }
+          ],
+          '/topics/books-library/': [
+            {
+              text: 'Books Library 📚',
+              items: [
+                { text: 'Quran & Tafsir', link: '/topics/books-library/#quran-tafsir' },
+                { text: 'Hadith Collections', link: '/topics/books-library/#hadith-collections' },
+                { text: 'Aqeedah (Creed)', link: '/topics/books-library/#aqeedah-islamic-creed' },
+                { text: 'Fiqh (Jurisprudence)', link: '/topics/books-library/#fiqh-islamic-jurisprudence' },
+                { text: 'Seerah (Prophet\'s Life)', link: '/topics/books-library/#seerah-prophet-s-biography' },
+                { text: 'Spirituality', link: '/topics/books-library/#spirituality-self-purification' },
+                { text: 'Duas & Supplications', link: '/topics/books-library/#duas-supplications' },
+                { text: 'Islamic History', link: '/topics/books-library/#islamic-history' },
+                { text: 'Family & Women', link: '/topics/books-library/#family-women' },
+                { text: 'Da\'wah', link: '/topics/books-library/#da-wah-introduction-to-islam' },
+                { text: 'Islamic Economics', link: '/topics/books-library/#islamic-economics-finance' }
+              ]
+            }
+          ]
+        }
+      }
+    },
     ar: {
       label: 'العربية',
       lang: 'ar',
       dir: 'rtl',
+      title: 'الفهرس الإسلامي',
+      description: 'موارد إسلامية مختلفة و متنوعة في مكان واحد',
       head: [
         ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
         ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
@@ -27,55 +174,47 @@ export default defineConfig({
         ]
       ],
       themeConfig: {
-        outline: {
-          label: '\u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629'
+        outline: { label: 'في هذه الصفحة' },
+        nav: [
+          { text: 'من نحن', link: '/ar/about-us/', activeMatch: '/ar/about-us/' },
+          { text: 'تواصل معنا', link: '/ar/contact-us/', activeMatch: '/ar/contact-us/' }
+        ],
+        sidebar: {
+          '/ar/topics/quran/': [
+            {
+              text: 'القرآن الكريم',
+              items: [
+                { text: 'قراءة والاستماع', link: '/ar/topics/quran/#قراءة-والاستماع-إلى-القرآن-الكريم-عبر-الإنترنت' },
+                { text: 'قراءة (نص)', link: '/ar/topics/quran/#قراءة-القرآن-الكريم-تركيز-على-النص' },
+                { text: 'استماع (صوت)', link: '/ar/topics/quran/#الاستماع-إلى-القرآن-الكريم-عبر-الإنترنت' },
+                { text: 'أدوات الدراسة', link: '/ar/topics/quran/#أدوات-الدراسة-اللغة-العربية-الإعراب-والتحليل' },
+                { text: 'ملاحظات', link: '/ar/topics/quran/#ملاحظات' }
+              ]
+            }
+          ]
         },
         notFound: {
           title: 'الصفحة غير موجودة',
           quote: 'لم نتمكن من العثور على الصفحة',
           linkText: 'العودة إلى الصفحة الرئيسية',
           linkLabel: 'العودة إلى الصفحة الرئيسية'
+        },
+        editLink: {
+          pattern: 'https://github.com/HusseinBenz/The-Islamic-Index/',
+          text: 'حرّر هذه الصفحة على GitHub'
+        },
+        footer: {
+          message: 'أُصدر هذا المشروع مجانًا، دون أي ترخيص مرفق. نسأل الله أن يكون فيه نفع لكل قلب — مسلمًا كان أو غير مسلم 🤍',
+          copyright: 'هذا المشروع مبني على VitePress. الشكر لـ Evan You 🌱'
         }
       }
-    },
-    zh: { label: '简体中文', lang: 'zh-Hans', dir: 'ltr' },
-    pt: { label: 'Português', lang: 'pt-BR', dir: 'ltr' },
-    ru: { label: 'Русский', lang: 'ru-RU', dir: 'ltr' },
-    es: { label: 'Español', lang: 'es', dir: 'ltr' },
-    ko: { label: '한국어', lang: 'ko-KR', dir: 'ltr' },
-    fa: { label: 'فارسی', lang: 'fa-IR', dir: 'rtl' },
-    ja: { label: '日本語', lang: 'ja', dir: 'ltr' }
-    },
-
+    }
+  },
 
   themeConfig: {
-    nav: nav(),
-
-    
     socialLinks: [
-    { icon: 'github', link: 'https://github.com/HusseinBenz/The-Islamic-Index' }
+      { icon: 'github', link: 'https://github.com/HusseinBenz/The-Islamic-Index' }
     ],
-
-    sidebar: {
-      '/guide/': { base: '/guide/'},
-      '/reference/': { base: '/reference/'},
-      '/topics/quran/': [
-        {
-          text: 'Quran',
-          items: [
-            {
-              text: 'Read and Listen to Quran Online',
-              link: '/topics/quran/#read-and-listen-to-quran-online'
-            },
-            { text: 'Read Quran Online', link: '/topics/quran/#read-quran-online' },
-            {
-              text: 'Listen to Quran Online',
-              link: '/topics/quran/#listen-to-quran-online'
-            }
-          ]
-        }
-      ]
-    },
 
     editLink: {
       pattern: 'https://github.com/HusseinBenz/The-Islamic-Index/',
@@ -83,43 +222,8 @@ export default defineConfig({
     },
 
     footer: {
-    message: 'Released freely, with no license attached. May it be of benefit to every heart-Muslim and non-Muslim alike 🤍',
-    copyright: 'This project is based on Vitepess. Thanks to Evan You 🌱'
+      message: 'Released freely, with no license attached. May it be of benefit to every heart — Muslim and non-Muslim alike 🤍',
+      copyright: 'This project is based on VitePress. Thanks to Evan You 🌱'
     }
   }
 })
-
-function nav(): DefaultTheme.NavItem[] {
-  return [
-    {
-      text: 'About Us',
-      link: '/about-us/',
-      activeMatch: '/about-us/'
-    },
-    {
-      text: 'Contact Us',
-      link: '/contact-us/',
-      activeMatch: '/contact-us/'
-    }/*,
-    {
-      text: pkg.version,
-      items: [
-        {
-          text: '1.6.4',
-          link: 'https://vuejs.github.io/vitepress/v1/'
-        },
-        {
-          text: 'Changelog',
-          link: 'https://github.com/vuejs/vitepress/blob/main/CHANGELOG.md'
-        },
-        {
-          text: 'Contributing',
-          link: 'https://github.com/vuejs/vitepress/blob/main/.github/contributing.md'
-        }
-      ]
-    }*/
-  ]
-}
-
-
-
