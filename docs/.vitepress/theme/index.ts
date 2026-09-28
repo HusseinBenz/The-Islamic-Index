@@ -1,5 +1,5 @@
 // https://vitepress.dev/guide/custom-theme
-import { h, watch, defineComponent } from 'vue'
+import { h, watch } from 'vue'
 import type { Theme } from 'vitepress'
 import { useData, inBrowser } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
@@ -7,33 +7,20 @@ import DefaultTheme from 'vitepress/theme'
 import './sakina.css'
 import './style.css'
 import BooksLibrary from './components/BooksLibrary.vue'
-import SakinaProjects from './components/SakinaProjects.vue'
-import SakinaFooter from './components/SakinaFooter.vue'
-import HeroArt from './components/HeroArt.vue'
-
-const HeroEyebrow = defineComponent(() => {
-  const { lang } = useData()
-  return () => h('span', { class: 'sk-eyebrow ix-eyebrow' }, lang.value === 'ar' ? 'دليل منتقى' : 'A curated directory')
-})
 
 export default {
   extends: DefaultTheme,
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
       // https://vitepress.dev/guide/extending-default-theme#layout-slots
-      'nav-bar-content-after': () => h(SakinaProjects),
-      'home-hero-info-before': () => h(HeroEyebrow),
-      'home-hero-image': () => h(HeroArt),
-      'layout-bottom': () => h(SakinaFooter)
     })
   },
-  enhanceApp({ app }) {
+  enhanceApp({ app, router, siteData }) {
     app.component('BooksLibrary', BooksLibrary)
   },
   setup() {
-    // Theme and language follow the reader across all the Islamic Projects:
-    // VitePress's own switches write the shared sakina-* settings.
-    const { isDark, lang } = useData()
+    // Light/dark follows the reader across the Islamic Projects, and the shared colours follow VitePress's switch.
+    const { isDark } = useData()
     if (!inBrowser) return
     try {
       const shared = localStorage.getItem('sakina-theme')
@@ -43,8 +30,5 @@ export default {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
       try { localStorage.setItem('sakina-theme', dark ? 'dark' : 'light') } catch {}
     }, { immediate: true })
-    watch(lang, (l) => {
-      try { localStorage.setItem('sakina-lang', l === 'ar' ? 'ar' : 'en') } catch {}
-    })
   }
 } satisfies Theme

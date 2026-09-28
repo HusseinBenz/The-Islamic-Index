@@ -4,18 +4,15 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,
 
 const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%239A3B78' d='M23 12L19.78 15.22L19.78 19.78L15.22 19.78L12 23L8.78 19.78L4.22 19.78L4.22 15.22L1 12L4.22 8.78L4.22 4.22L8.78 4.22L12 1L15.22 4.22L19.78 4.22L19.78 8.78Z'/%3E%3Ccircle cx='12' cy='12' r='4.4' fill='%23F6F4EE'/%3E%3C/svg%3E"
 
-// Runs before VitePress's own dark-mode script: the shared sakina-theme wins, the page gets
-// data-theme for the shared colours, and a reader who chose Arabic on another project lands
-// on the Arabic home page.
-const SHARED_SETTINGS = `;(function () {
+// Runs before VitePress's own dark-mode script: the shared sakina-theme wins,
+// and the page gets data-theme for the shared colours.
+const SHARED_THEME = `;(function () {
   try {
-    var d = document.documentElement, K = 'vitepress-theme-appearance', t = localStorage.getItem('sakina-theme')
+    var K = 'vitepress-theme-appearance', t = localStorage.getItem('sakina-theme')
     if (t === 'dark' || t === 'light') localStorage.setItem(K, t)
     var p = localStorage.getItem(K) || 'auto'
     var dark = p === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : p === 'dark'
-    d.setAttribute('data-theme', dark ? 'dark' : 'light')
-    var b = '/The-Islamic-Index/', path = location.pathname
-    if ((path === b || path === b + 'index.html') && localStorage.getItem('sakina-lang') === 'ar' && document.referrer.indexOf(location.host + b) < 0) location.replace(b + 'ar/')
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
   } catch (e) {}
 })()`
 
@@ -24,15 +21,14 @@ export default defineConfig({
   description: 'An organized hub of Islamic online resources.',
   base: '/The-Islamic-Index/',
 
-  // Sakīna, the design shared by all the Islamic Projects: one font set, one favicon,
-  // and the reader's theme and language carried over from the other projects.
+  // Design shared with the other Islamic Projects: one font set, one favicon,
+  // and light/dark following the reader's choice on the other projects.
   head: [
     ['link', { rel: 'icon', href: FAVICON }],
-    ['meta', { name: 'theme-color', content: '#F6F4EE' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { rel: 'stylesheet', href: FONTS }],
-    ['script', {}, SHARED_SETTINGS]
+    ['script', {}, SHARED_THEME]
   ],
 
   locales: {
@@ -167,7 +163,7 @@ export default defineConfig({
           ],
           '/topics/books-library/': [
             {
-              text: 'Books Library',
+              text: 'Books Library 📚',
               items: [
                 { text: 'Quran & Tafsir', link: '/topics/books-library/#quran-tafsir' },
                 { text: 'Hadith Collections', link: '/topics/books-library/#hadith-collections' },
@@ -221,13 +217,16 @@ export default defineConfig({
         editLink: {
           pattern: 'https://github.com/HusseinBenz/The-Islamic-Index/',
           text: 'حرّر هذه الصفحة على GitHub'
+        },
+        footer: {
+          message: 'أُصدر هذا المشروع مجانًا، دون أي ترخيص مرفق. نسأل الله أن يكون فيه نفع لكل قلب — مسلمًا كان أو غير مسلم 🤍',
+          copyright: 'هذا المشروع مبني على VitePress. الشكر لـ Evan You 🌱'
         }
       }
     }
   },
 
   themeConfig: {
-    logo: { light: '/logo-light.svg', dark: '/logo-dark.svg', alt: '' },
     socialLinks: [
       { icon: 'github', link: 'https://github.com/HusseinBenz/The-Islamic-Index' }
     ],
@@ -235,6 +234,11 @@ export default defineConfig({
     editLink: {
       pattern: 'https://github.com/HusseinBenz/The-Islamic-Index/',
       text: 'Edit this page on GitHub'
+    },
+
+    footer: {
+      message: 'Released freely, with no license attached. May it be of benefit to every heart — Muslim and non-Muslim alike 🤍',
+      copyright: 'This project is based on VitePress. Thanks to Evan You 🌱'
     }
   }
 })

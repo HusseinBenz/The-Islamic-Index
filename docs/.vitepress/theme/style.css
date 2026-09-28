@@ -90,18 +90,7 @@ html[lang="ar"] .vp-doc h1, html[lang="ar"] .vp-doc h2, html[lang="ar"] .vp-doc 
 
 /* ---------- Navigation ---------- */
 .VPNavBar .title { gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
-.VPNavBar .title .logo { height: 34px; }
 .VPNavBar:not(.home.top) .content-body, .VPNavBar.has-sidebar .content-body { background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
-.ix-projects {
-  display: inline-flex; align-items: center; gap: 9px; height: 36px; margin-left: 14px; padding: 0 14px;
-  border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface);
-  color: var(--text); font-size: 13.5px; font-weight: 600; white-space: nowrap;
-  transition: border-color .2s, transform .3s var(--spring);
-}
-.ix-projects:hover { border-color: var(--text-3); color: var(--text); transform: translateY(-1px); }
-html[lang="ar"] .ix-projects { font-family: var(--font-ar-ui); font-size: 14px; }
-@media (max-width: 1100px) { .ix-projects__text { display: none; } .ix-projects { padding: 0 11px; } }
-@media (max-width: 767px) { .ix-projects { margin-left: 6px; } }
 
 /* ---------- Home: hero ---------- */
 .VPHome { position: relative; isolation: isolate; }
@@ -111,7 +100,6 @@ html[lang="ar"] .ix-projects { font-family: var(--font-ar-ui); font-size: 14px; 
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%);
 }
-.ix-eyebrow { color: var(--index); margin-bottom: 14px; }
 .VPHero .name, .VPHero .name .clip {
   font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em;
   -webkit-text-fill-color: currentColor; background: none;
@@ -125,26 +113,6 @@ html[lang="ar"] .ix-projects { font-family: var(--font-ar-ui); font-size: 14px; 
 html[lang="ar"] .VPHero .name, html[lang="ar"] .VPHero .name .clip { font-family: var(--font-ar-text); font-weight: 700; letter-spacing: 0; }
 html[lang="ar"] .VPHero .name { font-size: clamp(44px, 6.4vw, 76px); line-height: 1.45; }
 html[lang="ar"] .VPHero .tagline { font-family: var(--font-ar-text); line-height: 1.9; }
-.VPHero .image-bg { display: none; }
-.VPHero .image-container { width: 100%; height: auto; transform: none; }
-
-.ix-art { width: min(340px, 78vw); margin: 0 auto; }
-.ix-art svg { width: 100%; height: auto; overflow: visible; }
-.ix-art__arch { fill: var(--index-soft); stroke: var(--line-2); stroke-width: 1; }
-.ix-art__frame { fill: none; stroke: var(--line-2); stroke-width: 1; }
-.ix-art__card rect { fill: var(--surface); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 10px 14px rgba(19, 32, 47, .10)); }
-.ix-art__card { animation: sk-float 6s ease-in-out infinite; }
-.ix-art__tile { opacity: .9; }
-.ix-art__line { stroke: var(--text-2); stroke-width: 5; stroke-linecap: round; opacity: .55; }
-.ix-art__line--soft { stroke-width: 4; opacity: .25; }
-.ix-art__star { animation: sk-twinkle 3.2s ease-in-out infinite; }
-.ix-art__key path { fill: var(--gold-bright); }
-.VPHero.has-image .image { margin: 0 auto 12px; }
-@media (min-width: 960px) {
-  .VPHero.has-image .image { margin: -24px 0 0; }
-  .ix-art { width: 360px; }
-}
-
 /* ---------- Home: topics ---------- */
 .VPFeatures .item { padding: 9px; }
 .VPFeature {
@@ -153,11 +121,6 @@ html[lang="ar"] .VPHero .tagline { font-family: var(--font-ar-text); line-height
 }
 .VPFeature.link:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--line-2); }
 .VPFeature .box { padding: 24px; gap: 4px; }
-.VPFeature .icon {
-  width: 46px; height: 56px; margin-bottom: 16px; border-radius: 999px 999px 12px 12px;
-  background: var(--index-soft); color: var(--index); font-size: 22px;
-}
-.VPFeature .icon svg { width: 24px; height: 24px; }
 .VPFeature .title { font-family: var(--font-display); font-weight: 400; font-size: 27px; line-height: 1.1; padding-top: 0; color: var(--text); }
 .VPFeature.link { color: var(--text); }
 .VPFeature .details { padding-top: 8px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
@@ -195,18 +158,8 @@ html[lang="ar"] .vp-doc h2 { font-size: 26px; line-height: 1.6; }
 html[lang="ar"] .NotFound .code { font-family: var(--font-ar-text); font-weight: 700; }
 html[lang="ar"] .NotFound .title, html[lang="ar"] .NotFound .quote { font-family: var(--font-ar-text); font-weight: 700; line-height: 1.7; }
 
-/* ---------- Footer (VitePress's own is replaced by the shared one) ---------- */
-.VPFooter { display: none; }
-.ix-footer { position: relative; z-index: 1; margin-top: 72px; background: var(--bg); }
-.ix-footer__inner {
-  max-width: 1152px; margin: 0 auto; padding: 26px 24px 30px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px;
-  font-size: 14px; color: var(--text-3);
-}
-.ix-footer__inner p { margin: 0; max-width: 70ch; line-height: 1.7; }
-.ix-footer__small { display: block; font-size: 13px; opacity: .85; }
-html[lang="ar"] .ix-footer__inner p { font-family: var(--font-ar-text); font-size: 15px; line-height: 1.9; }
-@media (min-width: 960px) { .ix-footer.has-sidebar { padding-left: var(--vp-sidebar-width); } }
-@media (min-width: 1440px) { .ix-footer.has-sidebar { padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)); } }
+/* ---------- Footer ---------- */
+.VPFooter { border-top-color: var(--line); background: var(--bg); }
+.VPFooter .message, .VPFooter .copyright { color: var(--text-3); font-size: 14px; line-height: 1.7; }
+html[lang="ar"] .VPFooter .message, html[lang="ar"] .VPFooter .copyright { font-family: var(--font-ar-text); font-size: 15px; line-height: 1.9; }
 
-@media (prefers-reduced-motion: reduce) { .ix-art__card, .ix-art__star { animation: none; } }
