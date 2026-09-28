@@ -67,11 +67,11 @@ const status = computed(() => {
 }
 
 .dot.alive {
-  background: #22c55e;
+  background: var(--primary);
 }
 
 .dot.dead {
-  background: #ef4444;
+  background: var(--rose);
 }
 
 @keyframes pulse {
@@ -93,7 +93,7 @@ const status = computed(() => {
 }
 
 .dead-notice {
-  color: #ef4444;
+  color: var(--rose);
   font-size: 0.85em;
   font-style: italic;
   margin-left: 0.5rem;

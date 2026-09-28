@@ -216,18 +216,18 @@ const checkAllLinks = async () => {
 }
 
 .dot.alive {
-  background: #22c55e;
+  background: var(--primary);
 }
 
 .dot.dead {
-  background: #ef4444;
+  background: var(--rose);
 }
 
 .disclaimer {
   margin: 1rem 0 2rem;
   padding: 1rem 1.25rem;
-  background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(234, 179, 8, 0.05));
-  border-left: 4px solid #eab308;
+  background: var(--gold-soft);
+  border-left: 4px solid var(--gold-bright);
   border-radius: 0 8px 8px 0;
 }
 

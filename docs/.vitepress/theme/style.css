@@ -1,269 +1,212 @@
 /**
- * Customize default theme styling by overriding CSS variables:
- * https://github.com/vuejs/vitepress/blob/main/src/client/theme-default/styles/vars.css
- */
-
-/**
- * Colors
- *
- * Each colors have exact same color scale system with 3 levels of solid
- * colors with different brightness, and 1 soft color.
- *
- * - `XXX-1`: The most solid color used mainly for colored text. It must
- *   satisfy the contrast ratio against when used on top of `XXX-soft`.
- *
- * - `XXX-2`: The color used mainly for hover state of the button.
- *
- * - `XXX-3`: The color for solid background, such as bg color of the button.
- *   It must satisfy the contrast ratio with pure white (#ffffff) text on
- *   top of it.
- *
- * - `XXX-soft`: The color used for subtle background such as custom container
- *   or badges. It must satisfy the contrast ratio when putting `XXX-1` colors
- *   on top of it.
- *
- *   The soft color must be semi transparent alpha channel. This is crucial
- *   because it allows adding multiple "soft" colors on top of each other
- *   to create an accent, such as when having inline code block inside
- *   custom containers.
- *
- * - `default`: The color used purely for subtle indication without any
- *   special meanings attached to it such as bg color for menu hover state.
- *
- * - `brand`: Used for primary brand colors, such as link text, button with
- *   brand theme, etc.
- *
- * - `tip`: Used to indicate useful information. The default theme uses the
- *   brand color for this by default.
- *
- * - `warning`: Used to indicate warning to the users. Used in custom
- *   container, badges, etc.
- *
- * - `danger`: Used to show error, or dangerous message to the users. Used
- *   in custom container, badges, etc.
+ * The Islamic Index — VitePress dressed in Sakīna, the design language shared by
+ * all the Islamic Projects. The colours and fonts come from sakina.css (imported
+ * first); this file maps VitePress's variables onto them and styles the pages.
+ * Physical left/right rules are mirrored for Arabic by postcss-rtlcss.
  * -------------------------------------------------------------------------- */
 
-:root {
-  --vp-c-default-1: var(--vp-c-gray-1);
-  --vp-c-default-2: var(--vp-c-gray-2);
-  --vp-c-default-3: var(--vp-c-gray-3);
-  --vp-c-default-soft: var(--vp-c-gray-soft);
-
-  --vp-c-brand-1: var(--vp-c-indigo-1);
-  --vp-c-brand-2: var(--vp-c-indigo-2);
-  --vp-c-brand-3: var(--vp-c-indigo-3);
-  --vp-c-brand-soft: var(--vp-c-indigo-soft);
-
-  --vp-c-tip-1: var(--vp-c-brand-1);
-  --vp-c-tip-2: var(--vp-c-brand-2);
-  --vp-c-tip-3: var(--vp-c-brand-3);
-  --vp-c-tip-soft: var(--vp-c-brand-soft);
-
-  --vp-c-warning-1: var(--vp-c-yellow-1);
-  --vp-c-warning-2: var(--vp-c-yellow-2);
-  --vp-c-warning-3: var(--vp-c-yellow-3);
-  --vp-c-warning-soft: var(--vp-c-yellow-soft);
-
-  --vp-c-danger-1: var(--vp-c-red-1);
-  --vp-c-danger-2: var(--vp-c-red-2);
-  --vp-c-danger-3: var(--vp-c-red-3);
-  --vp-c-danger-soft: var(--vp-c-red-soft);
-}
-
-/**
- * Component: Button
- * -------------------------------------------------------------------------- */
+/* sakina.css styles a plain page; VitePress lays out its own */
+body { display: block; min-height: 0; }
 
 :root {
+  --accent: var(--index);
+  --accent-soft: var(--index-soft);
+
+  --vp-font-family-base: var(--font-ui);
+  --vp-font-family-mono: var(--font-mono);
+
+  --vp-c-bg: var(--bg);
+  --vp-c-bg-alt: var(--bg-2);
+  --vp-c-bg-elv: var(--surface);
+  --vp-c-bg-soft: var(--surface-2);
+  --vp-c-border: var(--line-2);
+  --vp-c-divider: var(--line);
+  --vp-c-gutter: var(--line);
+  --vp-c-text-1: var(--text);
+  --vp-c-text-2: var(--text-2);
+  --vp-c-text-3: var(--text-3);
+
+  --vp-c-default-1: var(--text-3);
+  --vp-c-default-2: var(--line-2);
+  --vp-c-default-3: var(--line-2);
+  --vp-c-default-soft: var(--sunk);
+
+  --vp-c-brand-1: var(--index);
+  --vp-c-brand-2: color-mix(in srgb, var(--index) 82%, var(--text));
+  --vp-c-brand-3: var(--index);
+  --vp-c-brand-soft: var(--index-soft);
+
+  --vp-c-tip-1: var(--primary);
+  --vp-c-tip-2: var(--primary-hover);
+  --vp-c-tip-3: var(--primary);
+  --vp-c-tip-soft: var(--primary-soft);
+  --vp-c-warning-1: var(--gold);
+  --vp-c-warning-2: var(--gold);
+  --vp-c-warning-3: var(--gold);
+  --vp-c-warning-soft: var(--gold-soft);
+  --vp-c-danger-1: var(--rose);
+  --vp-c-danger-2: var(--rose);
+  --vp-c-danger-3: var(--rose);
+  --vp-c-danger-soft: var(--rose-soft);
+
   --vp-button-brand-border: transparent;
-  --vp-button-brand-text: var(--vp-c-white);
-  --vp-button-brand-bg: var(--vp-c-brand-3);
+  --vp-button-brand-text: var(--on-accent);
+  --vp-button-brand-bg: var(--index);
   --vp-button-brand-hover-border: transparent;
-  --vp-button-brand-hover-text: var(--vp-c-white);
+  --vp-button-brand-hover-text: var(--on-accent);
   --vp-button-brand-hover-bg: var(--vp-c-brand-2);
   --vp-button-brand-active-border: transparent;
-  --vp-button-brand-active-text: var(--vp-c-white);
-  --vp-button-brand-active-bg: var(--vp-c-brand-1);
-}
+  --vp-button-brand-active-text: var(--on-accent);
+  --vp-button-brand-active-bg: var(--vp-c-brand-2);
+  --vp-button-alt-border: var(--line-2);
+  --vp-button-alt-text: var(--text);
+  --vp-button-alt-bg: var(--surface);
+  --vp-button-alt-hover-border: var(--text-3);
+  --vp-button-alt-hover-text: var(--text);
+  --vp-button-alt-hover-bg: var(--surface);
 
-/**
- * Component: Home
- * -------------------------------------------------------------------------- */
+  --vp-home-hero-name-color: var(--text);
+  --vp-home-hero-name-background: none;
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
 
-:root {
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(
-    120deg,
-    #059669 30%,
-    #34d399
-  );
-
-  --vp-home-hero-image-background-image: linear-gradient(
-    -45deg,
-    #bd34fe 50%,
-    #47caff 50%
-  );
-  --vp-home-hero-image-filter: blur(44px);
-}
-
-.dark {
-  --vp-home-hero-name-background: -webkit-linear-gradient(
-    120deg,
-    #059669 30%,
-    #34d399
-  );
-}
-
-html[lang="ar"] {
-  --vp-font-family-base: "Noto Naskh Arabic", serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-}
-
-html[lang="ar"] .VPHomeHero .name {
-  font-family: "Aref Ruqaa";
-  font-weight: 700;
-  letter-spacing: 0px;
-  line-height: 80px;
-}
-
-html[lang="ar"] .VPNavBarTitle .title span {
-  font-family: "Aref Ruqaa";
-  font-weight: 700;
-  letter-spacing: 0px;
-  line-height: 80px;
-}
-
-html[lang="ar"] .NotFound {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(56px, 9vw, 140px) 24px 120px;
-  text-align: center;
-  background:
-    radial-gradient(60% 60% at 15% 15%, rgba(5, 150, 105, 0.14), transparent 60%),
-    radial-gradient(50% 50% at 85% 20%, rgba(16, 185, 129, 0.12), transparent 55%),
-    linear-gradient(180deg, rgba(16, 185, 129, 0.08), transparent 45%);
-}
-
-html[lang="ar"] .NotFound::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(5, 150, 105, 0.12) 0 1px, transparent 2px),
-    radial-gradient(circle at 70% 70%, rgba(16, 185, 129, 0.1) 0 1px, transparent 2px);
-  background-size: 48px 48px, 64px 64px;
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-html[lang="ar"] .NotFound > * {
-  position: relative;
-  z-index: 1;
-}
-
-html[lang="ar"] .NotFound .code {
-  font-family: "Aref Ruqaa", "Amiri", serif;
-  font-size: clamp(72px, 12vw, 150px);
-  line-height: 1;
-  letter-spacing: 2px;
-  color: #065f46;
-  text-shadow: 0 10px 30px rgba(5, 150, 105, 0.25);
-}
-
-html[lang="ar"] .NotFound .title {
-  font-family: "Amiri", serif;
-  font-size: clamp(22px, 4vw, 36px);
-  line-height: 1.5;
-  letter-spacing: 0;
-  padding-top: 14px;
-}
-
-html[lang="ar"] .NotFound .divider {
-  width: 140px;
-  height: 2px;
-  margin: 28px auto 20px;
-  background: linear-gradient(90deg, transparent, #10b981, transparent);
-  border-radius: 999px;
-}
-
-html[lang="ar"] .NotFound .quote {
-  max-width: 36rem;
-  font-family: "Amiri", "Noto Naskh Arabic", serif;
-  font-size: clamp(16px, 2.6vw, 24px);
-  line-height: 1.9;
-  color: var(--vp-c-text-2);
-}
-
-html[lang="ar"] .NotFound .link {
-  font-family: "Amiri", "Noto Naskh Arabic", serif;
-  font-size: 16px;
-  padding: 6px 24px;
-  border-radius: 999px;
-  border-color: #0f766e;
-  color: #ffffff;
-}
-
-html[lang="ar"] .NotFound .link:hover {
-  border-color: #059669;
-  color: #065f46;
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0.08));
-}
-
-html.dark[lang="ar"] .NotFound {
-  background:
-    radial-gradient(60% 60% at 20% 20%, rgba(16, 185, 129, 0.18), transparent 60%),
-    radial-gradient(55% 55% at 80% 15%, rgba(52, 211, 153, 0.16), transparent 55%),
-    linear-gradient(180deg, rgba(16, 185, 129, 0.12), transparent 50%);
-}
-
-html.dark[lang="ar"] .NotFound .code {
-  color: #34d399;
-  text-shadow: 0 12px 30px rgba(16, 185, 129, 0.35);
-}
-
-html.dark[lang="ar"] .NotFound .divider {
-  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.9), transparent);
-}
-
-html.dark[lang="ar"] .NotFound .link {
-  border-color: #34d399;
-}
-
-html.dark[lang="ar"] .NotFound .link:hover {
-  border-color: #6ee7b7;
-  color: #6ee7b7;
-}
-
-@media (min-width: 640px) {
-  :root {
-    --vp-home-hero-image-filter: blur(56px);
-  }
-}
-
-@media (min-width: 960px) {
-  :root {
-    --vp-home-hero-image-filter: blur(68px);
-  }
-}
-
-/**
- * Component: Custom Block
- * -------------------------------------------------------------------------- */
-
-:root {
   --vp-custom-block-tip-border: transparent;
-  --vp-custom-block-tip-text: var(--vp-c-text-1);
-  --vp-custom-block-tip-bg: var(--vp-c-brand-soft);
-  --vp-custom-block-tip-code-bg: var(--vp-c-brand-soft);
+  --vp-custom-block-tip-text: var(--text);
+  --vp-custom-block-tip-bg: var(--index-soft);
+  --vp-custom-block-tip-code-bg: var(--index-soft);
+
+  --vp-nav-bg-color: var(--bg);
+  --vp-local-nav-bg-color: var(--bg);
+  --vp-sidebar-bg-color: var(--bg-2);
+  --vp-code-block-bg: var(--surface-2);
 }
 
-/**
- * Component: Algolia
- * -------------------------------------------------------------------------- */
+.DocSearch { --docsearch-primary-color: var(--vp-c-brand-1) !important; }
 
-.DocSearch {
-  --docsearch-primary-color: var(--vp-c-brand-1) !important;
+/* ---------- Arabic: the shared set ---------- */
+html[lang="ar"] { --vp-font-family-base: var(--font-ar-ui); }
+html[lang="ar"] .vp-doc { font-family: var(--font-ar-text); font-size: 17px; line-height: 1.95; }
+html[lang="ar"] .vp-doc h1, html[lang="ar"] .vp-doc h2, html[lang="ar"] .vp-doc h3 { font-family: var(--font-ar-text); font-weight: 700; letter-spacing: 0; }
+
+/* ---------- Navigation ---------- */
+.VPNavBar .title { gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+.VPNavBar .title .logo { height: 34px; }
+.VPNavBar:not(.home.top) .content-body, .VPNavBar.has-sidebar .content-body { background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.ix-projects {
+  display: inline-flex; align-items: center; gap: 9px; height: 36px; margin-left: 14px; padding: 0 14px;
+  border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface);
+  color: var(--text); font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  transition: border-color .2s, transform .3s var(--spring);
+}
+.ix-projects:hover { border-color: var(--text-3); color: var(--text); transform: translateY(-1px); }
+html[lang="ar"] .ix-projects { font-family: var(--font-ar-ui); font-size: 14px; }
+@media (max-width: 1100px) { .ix-projects__text { display: none; } .ix-projects { padding: 0 11px; } }
+@media (max-width: 767px) { .ix-projects { margin-left: 6px; } }
+
+/* ---------- Home: hero ---------- */
+.VPHome { position: relative; isolation: isolate; }
+.VPHome::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 760px; z-index: -1; pointer-events: none;
+  background-image: var(--pattern-img); background-size: 72px 72px; background-position: center -8px; opacity: var(--pattern-alpha);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%);
+}
+.ix-eyebrow { color: var(--index); margin-bottom: 14px; }
+.VPHero .name, .VPHero .name .clip {
+  font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em;
+  -webkit-text-fill-color: currentColor; background: none;
+}
+.VPHero .name { font-size: clamp(52px, 7.4vw, 88px); line-height: 1.02; color: var(--text); }
+.VPHero .tagline { max-width: 34ch; padding-top: 18px; font-size: clamp(17px, 1.7vw, 20px); line-height: 1.6; color: var(--text-2); }
+.VPHero .actions { padding-top: 26px; }
+.VPHero .VPButton { font-weight: 700; border-radius: 999px; }
+.VPHero .VPButton.medium { height: 48px; padding: 0 24px; line-height: 46px; font-size: 15px; }
+.VPHero .VPButton.brand { box-shadow: 0 12px 28px -14px var(--index); }
+html[lang="ar"] .VPHero .name, html[lang="ar"] .VPHero .name .clip { font-family: var(--font-ar-text); font-weight: 700; letter-spacing: 0; }
+html[lang="ar"] .VPHero .name { font-size: clamp(44px, 6.4vw, 76px); line-height: 1.45; }
+html[lang="ar"] .VPHero .tagline { font-family: var(--font-ar-text); line-height: 1.9; }
+.VPHero .image-bg { display: none; }
+.VPHero .image-container { width: 100%; height: auto; transform: none; }
+
+.ix-art { width: min(340px, 78vw); margin: 0 auto; }
+.ix-art svg { width: 100%; height: auto; overflow: visible; }
+.ix-art__arch { fill: var(--index-soft); stroke: var(--line-2); stroke-width: 1; }
+.ix-art__frame { fill: none; stroke: var(--line-2); stroke-width: 1; }
+.ix-art__card rect { fill: var(--surface); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 10px 14px rgba(19, 32, 47, .10)); }
+.ix-art__card { animation: sk-float 6s ease-in-out infinite; }
+.ix-art__tile { opacity: .9; }
+.ix-art__line { stroke: var(--text-2); stroke-width: 5; stroke-linecap: round; opacity: .55; }
+.ix-art__line--soft { stroke-width: 4; opacity: .25; }
+.ix-art__star { animation: sk-twinkle 3.2s ease-in-out infinite; }
+.ix-art__key path { fill: var(--gold-bright); }
+.VPHero.has-image .image { margin: 0 auto 12px; }
+@media (min-width: 960px) {
+  .VPHero.has-image .image { margin: -24px 0 0; }
+  .ix-art { width: 360px; }
 }
 
+/* ---------- Home: topics ---------- */
+.VPFeatures .item { padding: 9px; }
+.VPFeature {
+  position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
+  box-shadow: var(--shadow-sm); transition: transform .45s var(--spring), box-shadow .3s var(--ease), border-color .3s;
+}
+.VPFeature.link:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--line-2); }
+.VPFeature .box { padding: 24px; gap: 4px; }
+.VPFeature .icon {
+  width: 46px; height: 56px; margin-bottom: 16px; border-radius: 999px 999px 12px 12px;
+  background: var(--index-soft); color: var(--index); font-size: 22px;
+}
+.VPFeature .icon svg { width: 24px; height: 24px; }
+.VPFeature .title { font-family: var(--font-display); font-weight: 400; font-size: 27px; line-height: 1.1; padding-top: 0; color: var(--text); }
+.VPFeature.link { color: var(--text); }
+.VPFeature .details { padding-top: 8px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.VPFeature.link .box::after {
+  content: ""; position: absolute; top: 30px; right: 26px; width: 9px; height: 9px;
+  border-top: 2px solid var(--text-3); border-right: 2px solid var(--text-3); transform: rotate(45deg);
+  transition: transform .35s var(--spring), border-color .2s;
+}
+.VPFeature.link:hover .box::after { border-color: var(--index); transform: translateX(4px) rotate(45deg); }
+html[lang="ar"] .VPFeature .title { font-family: var(--font-ar-text); font-weight: 700; font-size: 22px; line-height: 1.5; }
+html[lang="ar"] .VPFeature .details { font-family: var(--font-ar-text); font-size: 16px; line-height: 1.9; }
+
+/* ---------- Reading pages ---------- */
+.vp-doc h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.4vw, 50px); line-height: 1.08; letter-spacing: -0.012em; }
+.vp-doc h2 { font-family: var(--font-display); font-weight: 400; font-size: 31px; line-height: 1.15; letter-spacing: -0.005em; border-top-color: var(--line); }
+.vp-doc h3 { font-weight: 700; }
+html[lang="ar"] .vp-doc h1 { font-size: clamp(32px, 3.8vw, 42px); line-height: 1.5; }
+html[lang="ar"] .vp-doc h2 { font-size: 26px; line-height: 1.6; }
+.vp-doc a { font-weight: 600; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--index) 35%, transparent); }
+.vp-doc a:hover { color: var(--index); text-decoration-color: currentColor; }
+.vp-doc ul > li::marker { color: var(--index); }
+.vp-doc blockquote { border-left-color: var(--index); }
+.vp-doc table { border-radius: 14px; overflow: hidden; }
+.VPDocAsideOutline .outline-link.active, .VPSidebarItem.is-active > .item .text { color: var(--index); }
+.VPDocAsideOutline .outline-marker { background-color: var(--index); }
+
+/* ---------- Not found ---------- */
+.NotFound { padding: clamp(56px, 9vw, 140px) 24px 120px; text-align: center; }
+.NotFound .code { font-family: var(--font-display); font-weight: 400; font-size: clamp(88px, 14vw, 150px); line-height: 1; color: var(--index); }
+.NotFound .title { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4vw, 38px); letter-spacing: 0; }
+.NotFound .divider { width: 140px; height: 1px; margin: 26px auto 18px; background: var(--line-2); }
+.NotFound .quote { color: var(--text-2); }
+.NotFound .link { border-radius: 999px; border-color: var(--line-2); background: var(--surface); color: var(--text); font-weight: 700; }
+.NotFound .link:hover { border-color: var(--index); color: var(--index); }
+html[lang="ar"] .NotFound .code { font-family: var(--font-ar-text); font-weight: 700; }
+html[lang="ar"] .NotFound .title, html[lang="ar"] .NotFound .quote { font-family: var(--font-ar-text); font-weight: 700; line-height: 1.7; }
+
+/* ---------- Footer (VitePress's own is replaced by the shared one) ---------- */
+.VPFooter { display: none; }
+.ix-footer { position: relative; z-index: 1; margin-top: 72px; background: var(--bg); }
+.ix-footer__inner {
+  max-width: 1152px; margin: 0 auto; padding: 26px 24px 30px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px;
+  font-size: 14px; color: var(--text-3);
+}
+.ix-footer__inner p { margin: 0; max-width: 70ch; line-height: 1.7; }
+.ix-footer__small { display: block; font-size: 13px; opacity: .85; }
+html[lang="ar"] .ix-footer__inner p { font-family: var(--font-ar-text); font-size: 15px; line-height: 1.9; }
+@media (min-width: 960px) { .ix-footer.has-sidebar { padding-left: var(--vp-sidebar-width); } }
+@media (min-width: 1440px) { .ix-footer.has-sidebar { padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)); } }
+
+@media (prefers-reduced-motion: reduce) { .ix-art__card, .ix-art__star { animation: none; } }
